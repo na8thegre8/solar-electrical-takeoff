@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-solar-50: #fffbeb;
+  --color-solar-100: #fef3c7;
+  --color-solar-200: #fde68a;
+  --color-solar-300: #fcd34d;
+  --color-solar-400: #fbbf24;
+  --color-solar-500: #f59e0b;
+  --color-solar-600: #d97706;
+  --color-solar-700: #b45309;
+  --color-solar-800: #92400e;
+  --color-solar-900: #78350f;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: #f1f5f9;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   PRINT STYLES — 11x17 (Tabloid) Professional PDF
+   ═══════════════════════════════════════════════════ */
+@media print {
+  @page {
+    size: 17in 11in landscape;
+    margin: 0.5in 0.6in;
+  }
+
+  /* Hide interactive elements */
+  .no-print,
+  nav,
+  .estimate-settings-panel,
+  button,
+  input,
+  footer { display: none !important; }
+
+  /* Reset layout */
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 11px !important;
+    color: #1f2937;
+  }
+  #root { min-height: auto; }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Header bar — professional print banner */
+  header {
+    background: #1e3a8a !important;
+    -webkit-print-color-adjust: exact;
+    padding: 12px 24px !important;
+    break-after: avoid;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 16px !important; }
+  header p { font-size: 10px !important; }
+
+  /* Page title block */
+  h2 { font-size: 14px !important; margin-bottom: 2px !important; break-after: avoid; }
+  h3 { font-size: 12px !important; break-after: avoid; }
+
+  /* Cards grid — tighter spacing */
+  .grid { gap: 8px !important; }
+  .bg-white { border: 1px solid #e5e7eb !important; }
+
+  /* Color-coded section headers */
+  .bg-gradient-to-r { background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
+  .bg-primary-700 { background: #1d4ed8 !important; -webkit-print-color-adjust: exact; }
+  .bg-primary-800 { background: #1e40af !important; -webkit-print-color-adjust: exact; }
+  .bg-gray-800 { background: #1f2937 !important; -webkit-print-color-adjust: exact; color: white !important; }
+  .bg-gray-900 { background: #111827 !important; -webkit-print-color-adjust: exact; color: white !important; }
+  .bg-red-700 { background: #b91c1c !important; -webkit-print-color-adjust: exact; }
+  .bg-red-800 { background: #991b1b !important; -webkit-print-color-adjust: exact; }
+  .bg-blue-100 { background: #dbeafe !important; -webkit-print-color-adjust: exact; }
+  .bg-emerald-100 { background: #d1fae5 !important; -webkit-print-color-adjust: exact; }
+  .bg-solar-100 { background: #fef3c7 !important; -webkit-print-color-adjust: exact; }
+  .bg-purple-100 { background: #ede9fe !important; -webkit-print-color-adjust: exact; }
+  .bg-red-100 { background: #fee2e2 !important; -webkit-print-color-adjust: exact; }
+  .bg-primary-50 { background: #eff6ff !important; -webkit-print-color-adjust: exact; }
+  .bg-blue-50 { background: #eff6ff !important; -webkit-print-color-adjust: exact; }
+  .bg-gray-50 { background: #f9fafb !important; -webkit-print-color-adjust: exact; }
+  .bg-gray-100 { background: #f3f4f6 !important; -webkit-print-color-adjust: exact; }
+  .bg-gray-200 { background: #e5e7eb !important; -webkit-print-color-adjust: exact; }
+  .bg-yellow-50 { background: #fefce8 !important; -webkit-print-color-adjust: exact; }
+  .bg-orange-50 { background: #fff7ed !important; -webkit-print-color-adjust: exact; }
+  .bg-emerald-50 { background: #ecfdf5 !important; -webkit-print-color-adjust: exact; }
+
+  /* Tables — professional compact sizing for 11x17 */
+  table {
+    font-size: 10px !important;
+    border-collapse: collapse;
+    width: 100% !important;
+  }
+  th { font-size: 9px !important; padding: 4px 6px !important; }
+  td { padding: 3px 6px !important; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+
+  /* Division grid (Proposal view) */
+  .grid-cols-12 { font-size: 10px !important; }
+  .grid-cols-12 > div { padding-top: 4px !important; padding-bottom: 4px !important; }
+
+  /* KPI cards — compact */
+  .text-lg { font-size: 14px !important; }
+  .text-2xl { font-size: 18px !important; }
+  .text-3xl { font-size: 20px !important; }
+  .text-xs { font-size: 8px !important; }
+  .p-4, .p-5 { padding: 8px 12px !important; }
+
+  /* Bar chart bars */
+  .bg-blue-500, .bg-green-500, .bg-purple-500, .bg-amber-500, .bg-teal-500, .bg-red-500 {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .bg-blue-500 { background: #3b82f6 !important; }
+  .bg-green-500 { background: #22c55e !important; }
+  .bg-purple-500 { background: #a855f7 !important; }
+  .bg-amber-500 { background: #f59e0b !important; }
+  .bg-teal-500 { background: #14b8a6 !important; }
+  .bg-red-500 { background: #ef4444 !important; }
+
+  /* Remove shadows and round corners for cleaner print */
+  .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+  .rounded-xl { border-radius: 4px !important; }
+  .rounded-lg { border-radius: 3px !important; }
+
+  /* Overflow visible for print */
+  .overflow-hidden, .overflow-x-auto { overflow: visible !important; }
+
+  /* Footer — print footer with timestamp */
+  .print-footer {
+    display: block !important;
+    text-align: center;
+    font-size: 8px;
+    color: #9ca3af;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 8px;
+    margin-top: 24px;
+  }
+}
